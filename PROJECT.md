@@ -172,3 +172,8 @@ Suggested order: story frames first (they change the feel most), then freeze-fra
 - `tough()` gives 0 (prologue), 1 (first deliveries), 2..5 (last job pages 1..7); `arm()` uses it to make enemies 4% faster and wind-ups 4% shorter per step.
 - Extras: R.2 one, R.5 one (unbeatable, from behind), 3.6 one, 4.3 one, 4.4 two, 5.2 two, 5.7 two, crane boss two, 7.1 two standing in the way of the dock run.
 - `?nomaze=1` skips the yard maze for testing.
+
+## Loading splash (30 Nov 2026)
+
+- `index.html` has a `#splash` cover (inline CSS, `art/cover.jpg`, 825x1100, made in Flow at 3:4 with no lettering; the title, "#1", episode name and "Loading..." spinner are HTML on top).
+- `boot()` fades it out right after `buildPage(start)`, which already waits for the first page's pictures; it is also removed if the game fails to start.
