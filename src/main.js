@@ -1168,6 +1168,7 @@ async function boot() {
   const want = QS.get('page'), key = LEVEL.pages.findIndex(q => q.key === want);   // ?page=P1, P2, R or the page number 1 to 7
   const start = key >= 0 ? key : want ? clamp(OPEN + (parseInt(want) || 1) - 1, 0, PAGES.length - 1) : 0;
   await buildPage(start);
+  { const sp = $('splash'); if (sp) { sp.classList.add('gone'); setTimeout(() => sp.remove(), 700); } }   // the cover comes off once the first page is built
   let last = performance.now();
   const loop = now => { frame((now - last) / 1000); last = now; requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
@@ -1180,4 +1181,4 @@ window.__game = { showLine, setDown, takeUp, gust, lastJump, runThrough, storyFr
   await wait(1.2);
   run(start).catch(e => console.error(e));
 }
-boot().catch(e => { const d = $('err'); d.style.display = 'flex'; d.textContent = 'The game could not start:\n' + (e && e.stack || e); console.error(e); });
+boot().catch(e => { const sp = $('splash'); if (sp) sp.remove(); const d = $('err'); d.style.display = 'flex'; d.textContent = 'The game could not start:\n' + (e && e.stack || e); console.error(e); });
